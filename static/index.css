@@ -1,0 +1,181 @@
+.nav-list {
+  display: flex;
+}
+
+/* banner 區塊 */
+.banner {
+  position: relative;
+  background-image: url(https://github.com/hexschool/2022-web-layout-training/blob/main/2026-web-camp/blog_banner.png?raw=true);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  height: 380px;
+
+  /* 背景遮罩 */
+  &::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-dark-40a);
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+/* banner區塊 裝飾文字 */
+.text-deco {
+  position: absolute;
+  top: 140px;
+  opacity: 20%;
+  color: var(--color-primary-50);
+  overflow: hidden;
+  white-space: nowrap;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 部落格文章區塊 導覽列設定 */
+.tab-list {
+  text-align: center;
+}
+
+.tab-link {
+  display: block;
+  padding: 12px 0px;
+  color: var(--color-neutral-700);
+}
+
+.tab-item.active .tab-link,
+.tab-item:hover .tab-link {
+  background-color: var(--color-primary-900);
+  color: var(--color-neutral-0);
+}
+
+/* 部落格文章區塊 card組件設定 */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  gap: 24px;
+  color: var(--color-neutral-700);
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: auto 0;
+}
+
+/* 部落格文章區塊 頁碼組件設定 */
+.pagination-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 1000px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn.active {
+  background-color: var(--color-neutral-700);
+  color: var(--color-neutral-0);
+}
+/* Subscription 區塊樣式  */
+.subscriptions {
+  position: relative;
+  background-image: url(https://github.com/hexschool/2022-web-layout-training/blob/main/2026-web-camp/subscription_bg.png?raw=true);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  /* 背景遮罩 */
+  &::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-dark-60a);
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+/* footer 頁尾區塊 */
+.contact-input-half {
+  --gap: 24px;
+  width: calc((100% - var(--gap)) / 2);
+}
+
+@media (max-width: 992px) {
+  /*行動裝置版預設關閉 */
+  .nav-list {
+    display: none;
+  }
+  /* 行動版裝置開啟狀態 */
+  .nav-list.active {
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 68px;
+    left: 0px;
+    background-color: var(--color-primary-50);
+    width: 100%;
+    text-align: center;
+    gap: 12px;
+    z-index: 30;
+  }
+  body.menu-open {
+    overflow: hidden;
+  }
+  body.menu-open .mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-dark-60a);
+    z-index: 10;
+  }
+  /* banner區塊 裝飾文字 */
+  .text-deco {
+    top: 240px;
+  }
+  /* 部落格文章區塊 導覽列設定 */
+  .tab-list {
+    display: flex;
+    text-align: center;
+  }
+
+  .tab-link {
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  /* Footer 頁尾區塊樣式 */
+  .contact-input-half {
+    width: 100%;
+  }
+}
